@@ -1,17 +1,32 @@
-# Karsa Moto Gear - Showcase Toko Online Paket Pro
+# Karsa Moto Gear (showcase toko online, frontend-only)
 
-Website e-commerce 100% frontend-only (tanpa backend) dengan seluruh foto produk studio sudah tertanam langsung di dalam `index.html`.
+Website demo toko perlengkapan riding premium dari Yogyakarta. Tanpa backend, semua data tersimpan di browser lewat `localStorage`.
 
-## Cara Jalankan Lokal
-Cukup buka file `index.html` langsung di browser (Chrome, Safari, Edge, atau Firefox).
+## Cara membuka
+Ekstrak zip, lalu buka `index.html` di browser. Tidak perlu build atau server. Perlu internet hanya untuk memuat font Google.
 
-## Cara Deploy Statis (Vercel / Netlify)
-- **Netlify Drop:** Ekstrak ZIP ini, lalu drag-and-drop folder hasilnya ke https://app.netlify.com/drop
-- **Vercel:** Upload folder hasil ekstrak ke repo GitHub lalu import di Vercel, atau jalankan `npx vercel` di dalam folder.
+## Struktur
+- `index.html` : kerangka halaman
+- `styles.css` : gaya halaman utama (tema gelap, aksen oranye)
+- `modules.css` : gaya modal, keranjang, checkout, payment, struk, chat, admin
+- `data.js` : data 10 produk dan daftar 13 badge payment
+- `core.js` : keranjang, kode promo, stok, pesanan, sistem modal
+- `app.js` : katalog (filter, pencarian, sort) dan ilustrasi produk
+- `ui-shop.js` : modal detail produk dan keranjang slide-over
+- `ui-checkout.js` : checkout, cek ongkir, payment gateway, struk
+- `ui-chat.js` : live chat widget
+- `ui-admin.js` : Demo Panel Admin
 
-## Fitur Demo Aktif
-- Kode promo keranjang: `KARSA10` (diskon 10%)
-- Simulasi cek ongkir otomatis (8 kota, 4 kurir)
-- Simulasi Midtrans Snap (QRIS + unduh QR, VA 5 bank + panduan m-Banking/ATM, E-Wallet + push notif, Retail + barcode)
-- Pelacakan Resi real-time sinkron dengan Demo Panel Admin
-- Demo Panel Admin: kelola status pesanan, tambah/edit produk, dan unduh CSV
+## Yang bisa dicoba
+1. Klik produk, pilih varian dan jumlah, tambahkan ke keranjang.
+2. Pakai kode `KARSA10` di keranjang untuk diskon 10%.
+3. Checkout: isi data, pilih kota dan kurir, tarif langsung masuk ke total.
+4. Pilih metode bayar, klik Simulasi Bayar Lunas, lihat struk dan nomor resi.
+5. Buka Demo Panel Admin: pesanan baru langsung muncul, status bisa diproses sampai selesai.
+6. Live chat di pojok kanan bawah: pertanyaan cepat atau ketik bebas.
+
+## Menyesuaikan
+- Nomor WhatsApp asli: ubah `WA_NUMBER` di `ui-chat.js`.
+- Produk dan harga: ubah `data.js`.
+- Warna: ubah variabel di bagian atas `styles.css`.
+- Reset data demo: tombol Reset data demo di panel admin.
